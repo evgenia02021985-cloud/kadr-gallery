@@ -1,0 +1,82 @@
+* { box-sizing:border-box }
+body { margin:0; background:#f3f6fb; color:#192e48; font:16px/1.45 Arial,sans-serif }
+button,input,select { font:inherit; color:inherit; border-radius:10px }
+button,select,.check { cursor:pointer }
+button { display:inline-flex; align-items:center; justify-content:center; gap:9px; border:0; background:transparent; padding:9px; font-size:14px; font-weight:600 }
+button:hover { background:#e9eff9; color:#1954aa }
+:focus-visible { outline:3px solid #5995ff; outline-offset:2px }
+svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex-shrink:0 }
+aside { position:fixed; inset:0 auto 0 0; width:214px; background:#182d48; color:white; padding:36px 16px }
+.brand { display:flex; gap:12px; align-items:center; font-size:28px; font-weight:bold; margin:0 12px 44px }
+.brand svg { width:32px; height:32px; color:#ffc660 }
+nav button { width:100%; justify-content:flex-start; color:#c7d4e5; padding:14px 12px; margin-bottom:6px }
+nav button[aria-pressed=true],nav button:hover { background:#304967; color:white }
+nav span { margin-left:auto; font-size:13px }
+main { margin-left:214px; padding:40px 3.2vw }
+header,.filters,.summary,.actions,footer,.check { display:flex; align-items:center; justify-content:space-between; gap:12px }
+h1,h2,p { margin:0; overflow-wrap:anywhere }
+h1 { font-size:clamp(24px,2.7vw,40px); letter-spacing:-1px }
+.primary,.danger { background:#255ec2; color:white; padding:13px 20px }
+.primary:hover { color:white; background:#174999 }
+.danger,.danger:hover { color:white; background:#b63536 }
+.filters { margin-top:26px }
+.search { position:relative; flex:1 }
+.search svg { position:absolute; top:14px; left:15px; color:#61738e }
+input:not([type=checkbox]),select { background:white; padding:0 13px; height:47px; border:1px solid #d5deeb; font-size:15px; min-width:0 }
+.search input[type=search] { padding-left:44px; width:100% }
+.filters select { width:22%; min-width:165px }
+.check { gap:8px; font-size:14px; padding:0 6px }
+input[type=checkbox] { width:18px; height:18px; margin:0; accent-color:#255ec2 }
+.summary { font-size:14px; color:#516580; min-height:54px }
+.summary button,.fallback button { color:#2054ad; padding:4px }
+.grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:19px }
+article,.empty { position:relative; background:white; border-radius:16px; padding:9px; box-shadow:0 2px 6px #2035570c; border:1px solid #e1e7f0 }
+.preview { width:100%; aspect-ratio:1.43; overflow:hidden; padding:0; background:#e7edf4; display:block }
+img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .25s }
+.preview:hover img { transform:scale(1.035) }
+.heart { position:absolute; top:18px; right:18px; background:#fffffff5; border-radius:50%; padding:8px; box-shadow:0 2px 8px #13284420 }
+.heart[aria-pressed=true] svg { fill:#ffb42b; color:#b26900 }
+article h2 { font-size:16px; margin:13px 6px 0 }
+.actions { gap:0; color:#596d86 }
+.actions small { margin:0 auto 0 6px }
+.actions svg { width:16px; height:16px }
+.empty,.fallback { text-align:center; color:#526781; padding:60px 12px }
+.empty svg { width:36px; height:36px }
+.fallback { display:grid; background:#eef2f8; padding:48px 6px 8px; border-radius:10px; font-size:14px }
+dialog { border:none; color:inherit; padding:24px; width:min(440px,95vw); border-radius:18px }
+dialog::backdrop { background:#0b1b32ae }
+dialog header button { font-size:26px; line-height:1 }
+dialog p { margin:10px 0 }
+.wide { width:min(900px,96vw) }
+.wide img { max-height:68vh; object-fit:contain; height:auto; border-radius:9px }
+form label { display:grid; gap:5px; font-size:14px; margin-top:16px }
+footer { justify-content:flex-end; margin-top:20px }
+[role=alert] { color:#a82424; font-size:14px; margin-top:15px }
+@media(max-width:1180px) { .grid { grid-template-columns:repeat(3,minmax(0,1fr)) } }
+@media(max-width:960px) {
+  aside { position:static; width:auto; padding:12px 3%; display:flex; align-items:center; justify-content:space-between }
+  .brand { margin:0; font-size:22px; gap:6px }
+  nav { display:flex; gap:8px }
+  nav button { white-space:nowrap; margin:0; padding:10px }
+  main { margin:0; padding:24px 3% }
+}
+@media(max-width:700px) {
+  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
+  nav svg,nav span { display:none }
+  nav button { font-size:13px }
+  .primary { padding:11px 10px; font-size:13px; gap:4px }
+  .filters { flex-wrap:wrap; margin-top:16px }
+  .filters select { min-width:0; flex:1; padding:0 6px; font-size:14px }
+  .check { font-size:13px; padding:0 }
+  .search { flex-basis:100% }
+  .summary { min-height:44px; font-size:13px }
+  article { padding:5px; border-radius:12px }
+  .preview { aspect-ratio:1.15 }
+  .heart { top:10px; right:10px; padding:6px }
+  article h2 { font-size:14px; margin:8px 3px 4px }
+  .actions { flex-wrap:wrap }
+  .actions small { margin-left:3px; font-size:12px }
+  .actions button { padding:7px }
+  dialog { padding:15px }
+  dialog h2 { font-size:19px }
+}
